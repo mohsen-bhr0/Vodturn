@@ -10,7 +10,7 @@ html, body {
   min-width: 100% !important;
   background: #0a0a0f !important;
 }
-body { overflow-x: hidden !important; }
+html, body { overflow-x: hidden !important; overflow-x: clip !important; }
 
 #vodturn-daisy {
   --vt-blue:#00D2FF;
@@ -28,13 +28,13 @@ body { overflow-x: hidden !important; }
   direction:rtl;
   display:block !important;
   position:relative !important;
-  width:100vw !important;
-  min-width:100vw !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
   min-height:100vh !important;
   height:auto !important;
   max-height:none !important;
-  margin-left:calc(50% - 50vw) !important;
-  margin-right:calc(50% - 50vw) !important;
+  margin:0 auto !important;
   padding:0 !important;
   overflow:visible !important;
   background:
@@ -59,7 +59,7 @@ body { overflow-x: hidden !important; }
 #vodturn-particles {
   position:fixed !important;
   top:0 !important; left:0 !important;
-  width:100vw !important; height:100vh !important;
+  width:100% !important; height:100% !important;
   pointer-events:none !important;
   z-index:0 !important;
   opacity:.85;
@@ -105,12 +105,12 @@ body { overflow-x: hidden !important; }
 
 /* HERO */
 #vodturn-daisy .vt-hero {
-  min-height:760px;
+  min-height:clamp(540px, 92vh, 780px);
   display:grid;
   grid-template-columns: 1.05fr .95fr;
   align-items:center;
-  gap:60px;
-  padding:150px 0 70px;
+  gap:clamp(28px, 4vw, 60px);
+  padding:clamp(120px, 15vh, 150px) 0 clamp(50px, 7vh, 70px);
 }
 #vodturn-daisy .vt-badge {
   display:inline-flex; align-items:center; gap:10px;
@@ -153,7 +153,7 @@ body { overflow-x: hidden !important; }
 
 /* HERO VISUAL */
 #vodturn-daisy .vt-visual {
-  min-height:500px; position:relative;
+  min-height:clamp(360px, 55vh, 520px); position:relative;
   display:flex; justify-content:center; align-items:center;
 }
 #vodturn-daisy .vt-orbit {
@@ -201,7 +201,7 @@ body { overflow-x: hidden !important; }
 }
 
 /* SECTIONS */
-#vodturn-daisy .vt-section { padding:100px 0; position:relative; }
+#vodturn-daisy .vt-section { padding:clamp(60px, 9vw, 100px) 0; position:relative; }
 #vodturn-daisy .vt-heading { text-align:center; margin-bottom:55px; }
 #vodturn-daisy .vt-heading small {
   display:block; color:var(--vt-cyan); font-size:13px;
@@ -233,7 +233,7 @@ body { overflow-x: hidden !important; }
 /* ABOUT */
 #vodturn-daisy .vt-about {
   display:grid; grid-template-columns: 1fr 1fr;
-  gap:50px; align-items:center;
+  gap:clamp(24px, 4vw, 50px); align-items:center;
 }
 #vodturn-daisy .vt-box {
   padding:35px; border-radius:22px;
@@ -1223,6 +1223,19 @@ html.vt-light, body.vt-light { background: #f5f7fa !important; }
   gap: 10px; flex-wrap: wrap;
 }
 #vodturn-daisy .vt-status-footer .vt-led { width: 10px; height: 10px; }
+
+/* ===== DESKTOP SPACING FIXES ===== */
+#vodturn-daisy .vt-page {
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (min-width: 1400px) {
+  #vodturn-daisy .vt-hero { padding-top: 150px; }
+  #vodturn-daisy .vt-price { font-size: 30px; }
+}
+@media (min-width: 1051px) and (max-width: 1399px) {
+  #vodturn-daisy .vt-hero { padding-top: 140px; }
+}
 
 /* RESPONSIVE */
 @media (max-width:1050px) {
